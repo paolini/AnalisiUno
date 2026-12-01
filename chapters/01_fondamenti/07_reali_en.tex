@@ -1009,4 +1009,1161 @@ $n=3$, the root $\sqrt[3]{y}$ is called the \emph{cube root} of $y$.
 %\qquad
 %B = \ENCLOSE{x\in \QQ\colon x<0, x^2>2}.  
 %\]
-%Clearly, $A\le B$, but in $\RR$, these two sets have as their only separation element $\sqrt 2$, which is not
+%Clearly, $A\le B$, but in $\RR$ these two sets have as their only
+%separation element $\sqrt 2$, which is not an element of $\QQ$.
+%
+%% We have just verified that irrational numbers exist.
+%% It may however be surprising to discover that not only are irrational numbers
+%% infinitely many (clearly if $x$ is irrational then $n\cdot x$ is irrational too
+%% if $n$ is an integer or rational) but the cardinality
+%% of the irrational numbers is even larger than that of the rational numbers
+%% $\# (\RR\setminus \QQ) > \# \QQ$ (theorem~\ref{th:cantor_secondo}).
+%
+%Every rational number has a finite representation.
+%If $x=\frac p q$ we can write $p$ and $q$ in their decimal
+%representation using a finite sequence of digits.
+%We can also give \emph{a name} to many irrational numbers.
+%For example $\sqrt 2$, $e$, $\pi$, $\sin 1$, $\ln 2$ will identify
+%some irrational numbers.
+%But it is not possible to give a \emph{finite} representation of every real number.
+%For this reason it is relevant that the rational numbers are \emph{dense}
+%in the real numbers, because this means that every real number can be
+%approximated, with an arbitrarily small error, by a rational number.
+%
+\begin{theorem}[Density of $\QQ$ in $\RR$]
+\label{th:densita_frazioni}%
+\index{density!fractions}%
+\index{approximations!decimal}%
+Given $a,b\in \RR$, if $a<b$ there exists $q\in \QQ$ such that $a< q < b$.
+
+Equivalently, given $x\in \RR$ and given $\eps>0$ there exists $q\in \QQ$
+such that $\abs{x-q} < \eps$.
+
+Moreover, the fraction $q= \frac{p}{n}$ can be chosen
+so that the denominator is a power of $10$: $n=10^k$.
+\end{theorem}
+\begin{proof}
+The first part is a consequence of the second because,
+given $a<b$,
+if we choose
+$x= \frac{a+b}{2}$ and $\eps = \frac{b-a} 2$, if
+there exists $q$ such that $\abs{x-q}< \eps$
+then
+\[
+   a = \frac{a+b}{2} - \eps < q < \frac{a+b}{2} + \eps = b.
+\]
+
+To prove the second part, given $x$ and $\eps$, it is enough to choose
+$n\in \NN$ such that $\frac 1 n < \eps$ (the existence of $n$ is guaranteed
+by theorem~\ref{th:archimede}, the Archimedean property) and take $q = \frac{\lfloor nx\rfloor}{n}$
+so that, by the properties of the integer part, we have:
+\[
+  nx-1\le \lfloor nx\rfloor \le nx
+  \qquad\text{and hence}\qquad
+  x - \frac 1 n \le q \le x
+\]
+from which $0 \le x-q < \frac 1 n < \eps$, as we wanted to prove.
+
+To obtain a fraction whose denominator is a power of $10$ it is enough to observe
+that if we increase $n$ the precision of the approximation increases.
+So it is enough to observe that for every $n\in \NN$ there exists $d\in \NN$
+such that $10^d \ge n$ (just choose $d=n$ and prove by induction
+that $10^n\ge n$).
+\end{proof}
+
+\begin{exercise}\label{ex:densita_irrazionali}
+  Prove that the irrational numbers are also
+  dense in $\RR$, that is, if $a<b$ then there exists
+  $x \in \openinterval{a}{b}$, $x\not \in \QQ$.
+\end{exercise}
+
+\subsubsection{Decimal Fractions}
+%
+Fractions whose denominator is a power
+of $10$ are called decimal fractions:
+\[
+  x = \frac{p}{10^d}, \qquad p\in \ZZ, d\in \NN.
+\]
+Such fractions can be represented
+by writing the integer $p$ and placing a separating point
+\mynote{%
+In Italy a comma is traditionally used instead, but
+we adopt the English notation, which is by now
+ubiquitous in all electronic devices.
+}%
+before the $d$-th digit counting from the right.
+For example we write:
+\[
+  1.4142 = \frac{14142}{10^4}.
+\]
+In general a fraction $\frac{p}{q}\in \QQ$
+can be written in decimal form only
+if, when reduced to lowest terms,
+$q$ has no prime factors other than
+$2$ and $5$ (since powers of ten
+have only these factors).
+
+Even though not all fractions have a finite decimal
+representation, decimal fractions are in any case
+dense in $\RR$ (as proved in theorem~\ref{th:densita_frazioni})
+and therefore every real number can be approximated, with arbitrarily small error,
+by a decimal fraction.
+
+We write
+\mymargin{$\approx$}%
+\index{$\approx$}%
+\[
+  x \approx \frac{p}{10^d}
+\]
+(which can be read: ``$x$ is approximately equal to\dots'')
+if
+\[
+    \frac{p-1}{10^d} < x < \frac{p+1}{10^d}.
+\]
+
+For example we can write
+\[
+  \sqrt 2 \approx 1.41 = \frac{141}{10^2}
+\]
+meaning%
+\mynote{%
+Note that, according to the given definition, it would also be correct
+to write $\sqrt 2 \approx 1.42$, which is however a worse
+approximation.
+This ambiguity is necessary if we want to avoid borderline
+cases in which one needs to know many more decimal digits than required
+to determine which is the best approximation.
+}%
+\begin{equation}\label{eq:approx_sqrt2}
+\frac{140}{100} < \sqrt 2 < \frac{142}{100}.
+\end{equation}
+In scientific numerical computation every numerical equality is understood
+in the above sense, unless otherwise specified.
+
+\begin{exercise}
+Prove \eqref{eq:approx_sqrt2} without
+using a calculator.
+\end{exercise}
+
+Finally, we observe that computers also use a fractional representation
+of numbers, specifically a \emph{binary} one.
+The fractional numbers a computer operates on are all of the form $\frac{p}{2^d}$.
+Since $2$ divides $10$, binary fractions are always decimal fractions too;
+in particular these numbers are also dense in $\RR$.
+\mynote{In a modern 64-bit computer the binary representation (float64)
+uses binary fractions with exponent $d\le 1024$.
+This allows representing numbers with a precision of no more than
+$308$ decimal digits.
+The representation is floating point, so this precision can only be reached
+for numbers close to zero; for numbers close to $1$
+we have instead $d\le 53$, which corresponds to a precision of almost $16$ decimal digits.}
+
+\subsubsection{Repeating Decimals}
+
+Non-decimal fractions can be written with a \emph{repeating}
+(periodic) decimal expansion.
+We will never use this notation,
+which we recall only through an example.
+The number
+\[
+  x = 12.34\overline{567}
+    = 12.34567\overline{567}
+\]
+is the fraction $x$ which solves the equation
+\[
+  \frac{100x - 1234}{1000}
+  = 100x-1234.567
+  \qquad
+\enclose
+{\frac{0.\overline{567}}{1000}
+= 0.000\overline{567} }
+\]
+that is
+\[
+  1234567 - 1234 = 99900 \cdot x,
+  \qquad x = \frac{1234567-1234}{99900}.
+\]
+
+\begin{exercise}
+Verify that $0.\overline 9 = 1$.
+\end{exercise}
+
+To go from the fractional representation to the repeating decimal
+representation it is enough to carry out long division.
+If the algorithm terminates the fraction was decimal; otherwise the algorithm
+becomes periodic and the decimal digits repeat indefinitely.
+
+
+\subsection{Points at Infinity}
+\label{sec:reali_estesi}
+%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%
+
+\begin{definition}[Extended Reals]
+\mymargin{$\bar\RR$}%
+\index{$\bar{\RR}$}
+We denote by $\bar \RR=\RR \cup \ENCLOSE{+\infty, -\infty}$ the set of real numbers
+\mymargin{$+\infty$, $-\infty$}%
+\index{$+\infty$, $-\infty$}
+to which two further \emph{quantities} are added, which we call
+\emph{infinite} and denote by $+\infty$ and $-\infty$.
+We say that $x\in \bar \RR$ is \emph{finite} if $x\in \RR$.
+\end{definition}
+
+
+We extend the order relation by requiring
+\[
+  -\infty \le x \le +\infty, \qquad \forall x \in \bar\RR.
+\]
+
+We also extend addition and multiplication
+to the extended reals by requiring that for every $x\in \bar \RR$
+\begin{gather*}
+  x + (+\infty) = +\infty, \qquad \text{if $x\neq -\infty$}\\
+  x + (-\infty) = -\infty, \qquad \text{if $x\neq +\infty$}\\
+  x \cdot (+\infty) = +\infty, \qquad
+  x \cdot (-\infty) = -\infty, \qquad \text{if $x>0$} \\
+  x \cdot (+\infty) = -\infty, \qquad
+  x \cdot (-\infty) = +\infty, \qquad \text{if $x<0$}.
+\end{gather*}
+
+We also define:
+\[
+ -(+\infty) = -\infty, \qquad
+ -(-\infty) = +\infty, \qquad
+ \frac{1}{+\infty} = \frac{1}{-\infty}=0
+\]
+being careful, however, that
+formally these are not the \emph{opposite}
+and the \emph{reciprocal}, since
+on $\bar \RR$ the rules $x + (-x) = 0$ and $x \cdot (1/x) = 1$
+are no longer guaranteed.
+Indeed
+the operations $(+\infty) + (-\infty)$ and $+\infty \cdot 0$ are
+left undefined.
+
+We also define the absolute value: $\abs{+\infty} = \abs{-\infty} = +\infty$.
+
+Finally, we can define subtraction and division in terms of
+addition and multiplication:
+\[
+  x - y = x + (-y), \qquad \frac{x}{y} = x \cdot \frac{1}{y}.
+\]
+
+Observe that with respect to the order of $\bar \RR$ all
+subsets are bounded, since $+\infty = \max \bar \RR$ and
+$-\infty = \min \bar \RR$.
+So if we say that $A\subset \RR \subset \bar \RR$ is bounded
+(or unbounded) we always refer to the order of $\RR$,
+for the simple reason that boundedness in $\bar \RR$ is trivial.
+We will therefore always say that $\NN$ is unbounded from above even though
+in $\bar \RR$ there is the upper bound $+\infty$.
+
+On the other hand, it is useful to observe that $\bar \RR$ has a continuous
+order, like that of $\RR$, and hence, by Theorem~\ref{th:sup},
+we know that every subset of $\bar \RR$ always has a
+supremum and an infimum, even if it is empty or unbounded.
+
+It is therefore customary to extend the operators $\sup$ and $\inf$
+to all subsets of $\RR$ by setting
+\begin{align*}
+  \sup A &= +\infty \quad \text{if $A$ is not bounded from above},\\
+  \inf A &= -\infty \quad \text{if $A$ is not bounded from below},\\
+  \sup \emptyset &= -\infty, \\
+  \inf \emptyset &= +\infty.
+\end{align*}
+
+\subsection{Intervals}
+
+\begin{definition}[Interval]
+\label{def:intervallo}%
+\mymargin{interval}%
+\index{interval}%
+A set $I\subset \bar\RR$ is called an \emph{interval}
+if it contains all intermediate points:
+\[
+  \text{if $x, y \in I$ and $x<z<y$ then $z \in I$.}
+\]
+\end{definition}
+%
+\begin{theorem}[Characterization of Intervals of $\RR$]
+Let $I\subset \RR$ and let $a=\inf I$, $b=\sup I$,
+$a,b\in \bar \RR$,
+be its endpoints.
+Then $I$ is an interval if and only if for every $x$ such
+that $a<x<b$ we have $x\in I$.
+\end{theorem}
+%
+\begin{proof}
+Suppose $I$ is an interval.
+If $I=\emptyset$ we have $a>b$ and hence no $x$ satisfies $a<x<b$.
+Suppose $I\neq \emptyset$ and
+let $a < x < b$.
+Since $a$ is the greatest lower bound of $I$,
+the number $x$ is not a lower bound, so
+there must exist $y \in I$ such
+that $y < x$.
+Similarly there must exist $z\in I$
+with $x < z$.
+But then, by definition of interval, $x\in I$ too.
+
+Conversely, suppose we have $y,z\in I$ and $x\in \RR$ with $y<x<z$.
+Since $y\ge a$ and $z\le b$ we have $a<x<b$ and hence, by hypothesis,
+$x\in I$, as required by the definition of interval.
+\end{proof}
+
+The previous theorem tells us that an interval contains all points between
+its endpoints.
+The endpoints, however, may or may not be included in the interval.
+Points outside the endpoints, instead, cannot be elements of the interval.
+We can therefore characterize all intervals of $\bar \RR$
+by introducing the following notation. Given $a,b\in \bar \RR$ with $a\le b$,
+all possible intervals with endpoints $a$ and $b$ are the following:
+\begin{equation}\label{eq:499494}
+\begin{aligned}
+\closeinterval{a}{b} &= \ENCLOSE{x\in \bar \RR\colon a \le x \le b} \\
+\closeopeninterval{a}{b} &= \ENCLOSE{x\in \bar \RR\colon a \le x < b} \\
+\opencloseinterval{a}{b} &= \ENCLOSE{x\in \bar \RR\colon a < x \le b}\\
+\openinterval{a}{b} &= \ENCLOSE{x\in \bar \RR\colon a < x < b}.
+\end{aligned}
+\end{equation}
+We used square brackets to indicate that the endpoints
+are included and round brackets to indicate that the endpoints are excluded.
+Note that some texts use reversed square brackets instead
+of round brackets.
+
+If $a>b$ we could define by convention:
+\begin{equation}\label{eq:488364}
+  [a,b] = [b,a], \quad
+  [a,b) = (b,a], \quad
+  (a,b] = [b,a), \quad
+  (a,b) = (b,a).
+\end{equation}
+Be aware, however, that in other texts intervals with swapped endpoints
+are not defined or are considered empty.
+
+This convention can be useful because, in general, if $\vec a, \vec b$ are
+elements of a real vector space $V$, it makes sense
+to define:
+\begin{align*}
+    [\vec a,\vec b] &= \ENCLOSE{(1-t)\vec a + t \vec b\colon t\in [0,1]},\\
+    [\vec a,\vec b) &= \ENCLOSE{(1-t)\vec a + t \vec b\colon t\in [0,1)},\\
+    (\vec a,\vec b] &= \ENCLOSE{(1-t)\vec a + t \vec b\colon t\in (0,1]},\\
+    (\vec a,\vec b) &= \ENCLOSE{(1-t)\vec a + t \vec b\colon t\in (0,1)}.
+\end{align*}
+The interval $[\vec a,\vec b]$ is therefore the segment with endpoints
+$\vec a$ and $\vec b$, and it can be defined even if the vector
+space is not equipped with an order.
+This is consistent with definition~\eqref{eq:499494}
+given above only if we adopt convention~\eqref{eq:488364}.
+
+We will mostly consider intervals of $\RR$ (not of $\bar \RR$): in this
+case infinite endpoints will therefore always be excluded from the interval.
+
+\subsection{Behaviour of the Graph of a Function}
+%
+If $f\colon A \subset \RR\to \RR$ is a function, a very
+useful way to represent it is to draw its
+graph, that is the curve in the Cartesian plane:
+\[
+   G_f = \ENCLOSE{(x,y)\in A\times \RR\colon y = f(x)}.
+\]
+Many properties of the function can be recognized
+geometrically by looking at its graph.
+
+\begin{definition}[Symmetries]
+Let $f\colon A \subset \RR \to \RR$ be a function.
+We say that $f$ is:
+\begin{enumerate}
+\item \emph{even}%
+\mymargin{even}%
+\index{even}
+\index{function!even}%
+if $A=-A$ (meaning that if $x\in A$ then $-x\in A$ too) and
+\[
+  f(-x) = f(x);
+\]
+\item \emph{odd}%
+\mymargin{odd}%
+\index{odd}
+\index{function!odd}%
+if $A=-A$ and
+\[
+  f(-x) = -f(x);
+\]
+\item \emph{periodic}%
+\mymargin{periodic}%
+\index{periodic}
+\index{function!periodic}%
+with period $T$ if $A+T=A$
+(meaning that $x\in A \iff x+T \in A$)
+and if for every $x\in A$ we have
+\[
+  f(x+T)=f(x).
+\]
+\end{enumerate}
+\end{definition}
+
+For example, if $n\in \ZZ$ the function $f(x)=x^n$
+is even if $n$ is even and odd if $n$ is odd.
+The graph of an odd function has a central
+symmetry, since if $(x,f(x))\in G_f$ then
+$(-x,-f(x)) = (-x,f(-x))\in G_f$ too.
+The graph of an even function, instead, is
+symmetric with respect to the vertical axis $x=0$:
+indeed if $(x,f(x))\in G_f$ then $(-x,f(x)) = (-x,f(-x)) \in G_f$.
+
+The function $f(x) = x - \lfloor x\rfloor$ (the fractional part of $x$)
+is an example of a periodic function with period $T=1$. Indeed
+it is clear that $\lfloor x+1\rfloor = \lfloor x \rfloor +1$ and hence
+$f(x+1)=f(x)$.
+
+Note that, for functions, \emph{odd} is not the negation
+of \emph{even}.
+The function $f(x) = x+1$ is neither even, nor odd, nor periodic
+(check this).
+
+
+\begin{definition}[Zeros]
+  If $f\colon A\subset \RR \to \RR$ is a function, we say that
+  $x\in A$ is a \emph{zero} of $f$ if $f(x)=0$.
+  The \emph{zero set}%
+\mymargin{zero set}%
+\index{set!of zeros}
+  \index{zero!of a function}%
+  is therefore given by
+  \[
+    f^{-1}(\ENCLOSE{0}) = \ENCLOSE{x\in A\colon f(x) = 0}.
+  \]
+\end{definition}
+
+We have already mentioned that one of the most common problems in
+mathematics is inverting a function. In particular,
+given $y\in \RR$, one asks which $x\in \RR$ satisfy
+$f(x)=y$.
+This problem reduces
+to finding the zeros of the function $f(x)-y$, and for this reason
+we are interested in studying zeros.
+
+We now return to definition~\ref{def:monotonia} (monotonicity), which from now on
+can be applied to functions $f\colon A \to \RR$ defined
+on a set $A\subset \RR$.
+
+Graphically, a function $f$ is increasing
+if, taking any point $(x,f(x))$ on the graph of the function
+and drawing the axes parallel to the Cartesian axes through
+that point, the graph of the function
+lies entirely in the first and third quadrants determined
+by the translated axes.
+
+It is easy to verify that the function $f\colon [0,+\infty)\to \RR$
+defined by $f(x)=x^n$
+is strictly increasing if $n$ is a positive integer.
+If, however, we consider the function defined on the whole of
+$\RR$: $f\colon \RR \to \RR$,
+$f(x)=x^n$, then the function remains strictly increasing
+only if $n$ is odd
+(even functions can never be strictly increasing if
+their domain contains at least three points).
+
+If a function is not monotonic, it is quite common to study
+the monotonicity of the function restricted to particular intervals:
+on some intervals the (restricted) function may be increasing and on other
+intervals it may be decreasing.
+
+\begin{exercise}
+Verify that the composition of monotonic functions is a
+monotonic function and that the composition of strictly
+monotonic functions is strictly monotonic.
+When is the composite function increasing?
+When is it decreasing?
+\end{exercise}
+
+\begin{exercise}
+Prove that applying a strictly increasing function to both
+sides of an equation or inequality (whether strict or not)
+yields an equivalent equation or inequality.
+Of course the function must be defined where it is applied.
+
+The same holds for strictly decreasing functions,
+provided that the direction of the inequality is reversed.
+\end{exercise}
+
+\begin{definition}[Bounded Functions, Maximum/Minimum]
+\label{def:funzione_limitata}%
+If $f\colon A \to \RR$ is a function, we define
+the supremum of $f$ as the supremum
+of the image of $f$:
+\[
+  \sup f = \sup_{x\in A} f(x) = \sup f(A).
+\]
+In the same way one defines the infimum $\inf f$,
+the maximum $\max f$ and the minimum $\min f$.
+
+So the maximum of a function is (if it exists) the largest value
+the function can take. The points $x$ at which
+the function takes its maximum value $f(x)$ are called
+\emph{maximum points}.
+\mymargin{maximum/minimum point}%
+\index{maximum/minimum point}%
+\index{point!of maximum}%
+\index{point!of minimum}%
+Similarly, the points at which the function
+takes its minimum value (if they exist) are
+called \emph{minimum points}.
+
+We say that the function $f$ is
+\emph{bounded from above}%
+\mymargin{function bounded from above}%
+\index{bounded from above}
+if $\sup f<+\infty$,
+that is if there exists $M\in \RR$ such that
+\[
+\forall x\in A \colon f(x) \le M.
+\]
+We say that the function $f$ is
+\emph{bounded from below}%
+\mymargin{function bounded from below}%
+\index{bounded from below}
+if $\inf f > -\infty$, that is if there exists $M\in \RR$ such that
+\[
+ \forall x \in A \colon f(x) \ge M.
+\]
+We say that the function $f$ is \emph{bounded}%
+\mymargin{bounded function}%
+\index{bounded}
+if it is both bounded from above and from below, that is
+if $\sup\abs{f}<+\infty$, i.e.\ if there exists $M\in \RR$ such that
+\[
+\forall x \in A \colon \abs{f(x)}\le M.
+\]
+\end{definition}
+
+The following exercise gives an example of a bounded function.
+\begin{exercise}
+Consider the function $f\colon \RR\to\RR$
+\[
+ f(x) = \frac{1}{1+x^2}.
+\]
+Verify that $f$ is even, that $\max f = \sup f = 1$, that $0$ is the only maximum point,
+that $\inf f = 0$ and that $\min f$ does not exist.
+\end{exercise}
+
+\subsection{Linear Functions}
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[x=1.0cm,y=1.0cm]
+    	\draw[->] (-1,0) -- (4,0);
+      \draw[->] (0,-1) -- (0,3);
+      % y = (3/5)*x + 1/5
+      \fill[fill=lightgray,draw] (1,0.8) -- (2,0.8) node [midway,below]{$\Delta x$} -- (2,1.4) node [midway,right]{$\Delta f(x)$};
+      \draw[thick] (-1,-0.4) -- (4,2.6);
+      \draw[->] (1,0) node[below]{$x_1$} -- (1,0.8)
+      -- (0,0.8) node[left]{$f(x_1)$};
+      \draw[->] (2,0) node[below]{$x_2$} -- (2,1.4)
+      -- (0,1.4) node[left]{$f(x_2)$};
+      \fill (1,0.8) circle[radius=1.5pt];
+      \fill (2,1.4) circle[radius=1.5pt];
+      \node[left] at (3.0,2.5) {$y=mx+q$};
+    \end{tikzpicture}
+  \end{center}
+  \caption{The graph of a linear function.}
+  \label{fig:funzione_lineare}
+\end{figure}
+
+\emph{Linear functions}%
+\mymargin{linear function}%
+\index{linear functions}
+$f\colon \RR \to \RR$ are the functions for which
+there exist $m,q\in\RR$ such that%
+\mynote{%
+Warning: in linear algebra these
+functions would be called \emph{affine}, while
+linear functions should always have $q=0$.
+We instead (as often happens in analysis)
+call these functions linear and call
+\emph{homogeneous linear} those with $q=0$.
+The term \emph{linear} pervades all of mathematics
+and applies in particular to the equations obtained
+through linear functions.
+In other contexts (for example in the context of orders)
+the term \emph{linear} denotes a one-dimensional object
+without branching, and is thus closer
+to the original meaning of the word.
+} % marginnote
+\[
+  f(x) = mx + q.
+\]
+
+If we take two points $(x_1,f(x_1))$
+and $(x_2,f(x_2))$ on the graph of a linear function
+we can observe that
+\[
+  \frac{f(x_2) - f(x_1)}{x_2 - x_1} = m.
+\]
+The coefficient $m$ therefore represents the slope of the
+graph of $f$, that is, the ratio between the variation
+of the values of the function $\Delta f = f(x_2) - f(x_1)$
+and the variation of the input variable
+$\Delta x = x_2 - x_1$.
+Geometrically this is the ratio between the two legs
+(base and height) of a right triangle whose
+hypotenuse is the segment joining the two points on the graph.
+The fact that this ratio is constant means,
+by Thales' theorem, that the points of the graph are
+aligned, that is, the graph of a linear function is,
+from the geometric point of view, a straight line.
+
+\begin{definition}[Straight Line]
+  \index{straight line}%
+  \index{line!straight}%
+  A \emph{straight line} (more simply: \emph{line}) in an affine space
+  is an affine subspace of dimension 1,
+  that is, the translate of a vector subspace of dimension 1
+  (see the geometry course).
+\end{definition}
+
+All lines in the plane,
+except those parallel to the vertical axis,
+are graphs of a linear function.
+
+Note that for $m>0$ the function is strictly increasing,
+for $m=0$ the function is constant and for $m<0$ the function is
+strictly decreasing.
+
+\subsection{Quadratic Functions}
+\label{sec:funzioni_quadratiche}
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[x=1.0cm,y=1.0cm]
+      \clip(-1,-1) rectangle (4,3);
+    	\draw[->] (-1,0) -- (4,0);
+      \draw[->] (0,-1) -- (0,3);
+      % y = (3/5)*x + 1/5
+      \draw[dashed] (1.75,-1) -- (1.75,4);
+      \node[right] at (1.75,2.5){$x=-\frac b {2a}$};
+      \draw[domain=-1.0:4.0,smooth,variable=\x,thick] plot
+      ({\x}, {0.5*(\x-0.5)*(\x-3.0)});
+      \fill (0.5,0.0) node[below]{$x_1$} circle[radius=1.5pt];
+      \fill (3,0.0) node[below]{$x_2$} circle[radius=1.5pt];
+      \node at (1.8,1) {$y=ax^2+bx+c$};
+    \end{tikzpicture}
+  \end{center}
+  \caption{The graph of a quadratic function.}
+  \label{fig:funzione_quadratica}
+\end{figure}
+
+Functions expressed by a \emph{second-degree polynomial}%
+\mymargin{second-degree polynomial}%
+\index{polynomial!of second degree}
+\begin{equation}\label{eq:funzione_quadratica}
+  f(x) = ax^2 + bx +c
+\end{equation}
+with $a,b,c\in \RR$, $a\neq 0$, can be called
+\emph{quadratic functions}%
+\mymargin{quadratic functions}%
+\index{function!quadratic}.
+
+The model quadratic function is the function
+$f(x) = x^2$ which (like all powers with positive even exponent)
+is an even function, strictly increasing
+on the interval $[0,+\infty)$ and strictly decreasing
+on $(-\infty,0]$. The function takes only non-negative values
+and vanishes only at $x=0$.
+Hence the equation
+\[
+  x^2 = b
+\]
+has no solution if $b<0$ and has the unique solution $x=0$ if $b=0$.
+If $b>0$ we know that
+this equation has a unique positive solution $x_1 = \sqrt{b}$
+and, by symmetry, it also has a negative solution $x_2 = -\sqrt{b}$.
+In short one writes $x_{1,2} = \pm \sqrt{b}$
+to condense the two definitions into a single line.
+
+The general quadratic function~\eqref{eq:funzione_quadratica}
+can be reduced to the model case by a linear change
+of variable. In practice one tries to form the square
+of a binomial with a procedure called
+\emph{completing the square}%
+\mymargin{completing the square}%
+\index{completing the square}:
+\begin{equation}\label{eq:24589}
+\begin{aligned}
+f(x) = ax^2+bx+c
+  &= a \Enclose{x^2+\frac b a x + \frac c a}\\
+  &= a \Enclose{x^2+2 \frac{b}{2a} x + \frac{b^2}{4a^2} - \frac{b^2}{4a^2} + \frac c a}\\
+  &= a \Enclose{\enclose{x+\frac{b}{2a}}^2 - \frac{b^2-4ac}{4a^2}} \\
+  &= a\enclose{x+\frac b{2a}}^2  - \frac{b^2-4ac}{4a}.
+\end{aligned}
+\end{equation}
+
+Setting $X=x+\frac b{2a}$ and $Y=y+\frac{b^2-4ac}{4a}$
+the equation $y=ax^2+bx+c$ therefore becomes $Y=aX^2$.
+This means
+that the graph of the quadratic function~\eqref{eq:funzione_quadratica}
+is obtained by translating the curve $y = a x^2$ which,
+from the geometric point of view, can easily be
+shown to be a parabola with focus
+at the point with coordinates $\enclose{0,\frac 1 {4a}}$
+and axis the line with equation $x=0$.
+So the graph of every quadratic function is a parabola,
+and more precisely: every parabola whose directrix is parallel to the
+horizontal axis is the graph of a quadratic function.
+
+\begin{definition}[Parabola]
+  \index{parabola}%
+  \index{focus!parabola}%
+  \index{directrix!parabola}%
+  The parabola $P_{\vec F,r}$ with \emph{focus} at the point $\vec F=(F_1,F_2)\in \RR\times \RR$
+  and \emph{directrix}
+  the line $r \subset \RR\times\RR$
+  is the set of points $\vec x = (x_1,x_2)\in \RR\times\RR$
+  equidistant from $\vec F$ and from $r$:
+  \[
+  P_{\vec F,r} = \ENCLOSE{\vec x\in \RR\times\RR\colon
+  \sqrt{(x_1-F_1)^2 + (x_2-F_2)^2}
+  = \inf_{\vec P\in r}\sqrt{(x_1-P_1)^2+(x_2-P_2)^2}
+  }.
+  \]
+\end{definition}
+
+\begin{exercise}
+  Prove that for every $a\neq 0$ there exists $s\neq 0$
+  such that the rescaling $X=sx$, $Y=sy$ maps the graph of the
+  parabola $y=ax^2$ onto the graph of the parabola $Y=X^2$.
+  This means that
+  there is a unique parabola
+  up to isometries and rescalings.
+\end{exercise}
+
+Recalling the monotonicity properties of the function $X\mapsto X^2$
+we can deduce that if $a>0$ the function $f(x)$ is strictly
+decreasing when restricted to the interval
+$\left(-\infty,-\frac b {2a}\right]$ and strictly increasing
+on the interval $\left[-\frac b{2a},+\infty\right)$.
+It therefore has a minimum point at $x=-\frac{b}{2a}$.
+Moreover (still if $a>0$) the function is unbounded from above.
+Conversely, if $a<0$ the function is unbounded from below and has
+a maximum at the point $x=-\frac{b}{2a}$.
+
+It is very important to be able to solve quadratic equations and
+inequalities. Thanks to~\eqref{eq:24589} the equation
+\[
+ a x^2 + bx + c = 0
+\]
+is equivalent to
+\[
+  \enclose{x+\frac{b}{2a}}^2 = \frac{b^2-4ac}{4a^2}.
+\]
+Hence if $b^2-4ac<0$ the equation $ax^2+bx+c=0$ has no solutions.
+If $b^2-4ac=0$ the equation has the unique solution $x=-\frac{b}{2a}$.
+Finally if $b^2-4ac>0$ we get
+\[
+  x+\frac b{2a} = \pm \frac{\sqrt{b^2-4ac}}{2a}
+\]
+from which the famous quadratic formula
+\mymark{***}
+\begin{equation}\label{eq:secondo_grado}
+  x_{1,2} = \frac{-b \pm \sqrt{b^2-4ac}}{2a}.
+\end{equation}
+
+Solving the inequalities in the same way, one finds
+that the function $ax^2+bx+c$, when $a>0$, is positive
+at the points outside the solutions of the equation
+(at all points if there are no solutions) and
+is negative at the points between the two solutions.
+Conversely, if $a<0$ the function is positive between
+the two solutions and negative outside.
+
+
+\subsection{Exponential Functions}
+%
+%
+\label{sec:esponenziale}%
+
+The isomorphism theorem allowed us to define multiplication on
+real numbers.
+The very same method will allow us to define the exponential function,
+that is the power $a^x$ with fixed base $a>0$ and variable exponent $x\in \RR$.
+Indeed, we have already observed that the set $\RR_+$ of positive reals
+is a totally ordered, dense and continuous multiplicative group
+(theorem~\ref{th:gruppo_moltiplicativo}).
+
+\begin{theorem}[Exponential Function]
+  \label{th:esponenziale}%
+Given $a\in \RR$, $a\ge 1$, the exponential function $x\mapsto a^x$
+can be uniquely defined for every $x\in \RR$ with the following properties:
+\begin{enumerate}
+  \item $a^1=a$;
+  \item $a^{x+y} = a^x \cdot a^y$;
+  \item $a^x\ge 1$ if $x\ge 0$.
+\end{enumerate}
+If $0<a \le 1$ the exponential $x\mapsto a^x$ can be uniquely defined
+with the same properties, except that $a^x\le 1$ for every $x\ge 0$.
+
+Moreover the exponential has the following properties,
+valid for $a,b>0$, $x,y\in \RR$:
+\begin{enumerate}
+  \item $a^0=1$;
+  \item $a^{-1} = \frac{1}{a}$;
+  \item $(a\cdot b)^x = a^x\cdot b^x$;
+  \item $(a^x)^y = a^{x\cdot y}$;
+  \item $a^x \le a^y$ if $a\ge 1$ and $x\le y$;
+  \item $1^x=1$.
+\end{enumerate}
+\end{theorem}
+%
+\begin{proof}
+Having fixed $a>0$ we can apply theorem~\ref{th:isomorfismo} (isomorphism)
+with $R=\RR$ the additive group and $S=\RR_+$ the multiplicative group.
+If $a\ge 1$ we obtain the existence of a unique function $\phi_a\colon \RR \to \RR_+$
+satisfying the following properties:
+$\phi_a(1)=a$, $\phi_a(x+y) = \phi_a(x)\cdot \phi_a(y)$,
+$\phi_a(x)\ge 1$ if $x\ge 0$.
+If $0<a\le 1$ we obtain a unique function with the same properties
+but with $\phi_a(x) \le 1$ if $x\ge 0$.
+
+We define $a^x = \phi_a(x)$ and call it the \emph{exponential function}
+with \emph{base} $a>0$ and exponent $x\in \RR$.
+
+A homomorphism always maps the neutral element to the neutral
+element, so $a^0 = 1$.
+\mynote{Recall that the domain is the additive group $\RR$,
+with neutral element $0$, while the codomain is
+the multiplicative group $\RR_+$, with neutral element $1$.}
+
+\mymargin{$a^{-1}=\frac 1 a$}
+By the homomorphism property we have $a^{x-x} = a^x \cdot a^{-x}$,
+so $a^{-x}$ is the reciprocal of $a^x$, that is
+$a^{-x}= 1/a^x$.
+
+For the power of a product, having fixed $a,b\ge 1$, it is enough to consider the
+function $f(x) = a^x\cdot b^x$.
+\mymargin{$(a\cdot b)^x = a^x\cdot b^x$}
+Clearly $f$ is a homomorphism, since $a^x$ and $b^x$ are
+(and the product is commutative):
+$a^{x+y}\cdot b^{x+y} = a^x \cdot b^x\cdot a^yb^y$.
+Moreover, if $x\ge 0$ we have $a^x\ge1$ and $b^x\ge 1$, hence $f(x)\ge 1$.
+Since $f(1) = a^1\cdot b^1 = a\cdot b$,
+by the uniqueness of the positive homomorphism we conclude that $f = \phi_{a\cdot b}$,
+that is $a^x\cdot b^x = (a\cdot b)^x$.
+Using the reciprocal rule we can extend this property
+to the case $a<1$ and/or $b<1$ (but always $a,b> 0$).
+
+\mymargin{$(a^x)^y = a^{x\cdot y}$}
+Finally, for the power of a power, having fixed $a\ge 1$ and $x\ge 0$,
+consider the function $f(y) = a^{x\cdot y}$.
+By the previous properties one easily checks that
+$f(y+z) = f(y)\cdot f(z)$.
+Moreover, if $a\ge 1$, $x\ge 0$ and $y\ge 0$ we have
+$f(y)\ge 1$, which is positivity.
+So, by the isomorphism theorem,
+since $f(1)=a^x$, we obtain $f(y) = (a^x)^y$,
+which is what we wanted to prove.
+The reciprocal rule extends this property
+to the cases $x\le 0$ and $a\le 1$ (always with $a> 0$).
+
+If $a\ge 1$ and $x\le y$ then $a^{y-x}\ge 1$.
+\mymargin{monotonicity}
+But $a^{y-x} = \frac{a^y}{a^x}$ and hence $a^y\ge a^x$.
+
+If $a=1$, for $x\ge 0$ we have both $1^x\ge 1$ and $1^x\le 1$,
+hence $1^x=1$.
+The same holds if $x\le 0$ since $1^{-x}=\frac 1{1^x}$.
+\mymargin{$1^x=1$}
+\end{proof}
+
+\begin{figure}
+  \begin{center}
+    \begin{tikzpicture}[x=1.0cm,y=1.0cm]
+      \clip(-4,-2) rectangle (4,3);
+    	\draw[->] (-4,0) -- (4,0);
+      \draw[->] (0,-2) -- (0,3);
+      % y = (3/5)*x + 1/5
+      \draw[dotted] (1,0) -- (1,2) -- (0,2);
+      \draw[dotted] (2,0) -- (2,1) -- (0,1);
+%      \node[right] at (1.75,2.5){$x=-\frac b {2a}$};
+      \draw[domain=-2.0:4.0,smooth,variable=\x,dashed] plot
+        ({\x}, {pow(2,-\x)});
+      \draw[domain=0.1:4.0,smooth,variable=\x,dashed] plot
+        ({\x}, {-ln(\x) / ln(2)});
+      \draw[domain=-4.0:2.0,smooth,variable=\x,thick] plot
+        ({\x}, {pow(2,\x)});
+      \node at (2,2.5) {$y=a^x$};
+      \node at (-2,2.1) {$y=\enclose{\frac 1 a}^x$};
+      \fill (0,1.0) node[left]{\!\!$1$} circle[radius=1.5pt];
+      \draw[domain=0.1:4.0,smooth,variable=\x,thick] plot
+        ({\x}, {ln(\x) / ln(2)});
+      \node at (3.2,1.1) {$y=\log_a x$};
+      \node at (3.2,-1.1) {$y=\log_{\frac 1 a} x$};
+      \fill (1,0) node[below]{$1$} circle[radius=1.5pt];
+      \fill (0,2) node[left]{$a$} circle[radius=1.5pt];
+      \fill (2,0) node[below]{$a$} circle[radius=1.5pt];
+      \fill (2,1) circle[radius=1.5pt];
+      \fill (1,2) circle[radius=1.5pt];
+    \end{tikzpicture}
+  \end{center}
+  \caption{The graph of the exponential and logarithm functions
+  with base $a>1$ and $\frac 1 a < 1$ ($a=2$ in the figure).}
+  \label{fig:esponenziale_logaritmo}
+\end{figure}
+
+
+
+
+%
+\subsection{Logarithm}
+%
+%
+%
+
+\label{sec:logaritmo}
+\index{logarithm}%
+
+The isomorphism theorem tells us that, having fixed $a\in \RR_+$, $a\neq 1$,
+the function $\phi_a\colon \RR\to\RR_+$ defined in the previous
+section ($\phi_a(x)=a^x$) is bijective.
+Its inverse function is called the \emph{logarithm to base $a$}
+and is denoted by $\log_a\colon \RR_+ \to \RR$.
+
+Thanks to the properties of the exponential function, already proved
+in theorem~\ref{th:esponenziale}, we can obtain
+the properties of the logarithm.
+
+\begin{theorem}[Properties of the Logarithm]
+For every $a>1$
+there exists a unique function $\log_a\colon \RR_+\to \RR$
+such that
+\begin{enumerate}
+  \item $\log_a(a) = 1$;
+  \item $\log_a(x\cdot y) =\log_a x + \log_a y$;
+  \item $\log_a x \ge 0$ if $x\ge 1$.
+\end{enumerate}
+If $0<a<1$
+there exists a unique function $\log_a$ with the same properties
+except that $\log_a x \le 0$ if $x\ge 1$.
+
+The function $\log_a$ is called the \emph{logarithm to base $a$}
+and it also has the following properties, valid
+for every $a>0$, $a\neq 1$, $x,y\in \RR$, $b>0$, $c>0$, $c\neq 1$:
+\begin{enumerate}
+  \item $\log_a x = y$ if and only if $a^y = x$;
+  \item $\log_a 1 = 0$;
+  \item $\log_a (b^x) = x\log_a b$;
+  \item $\log_a x = \frac{\log_c x}{\log_c a}$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Powers with Real Exponent}
+
+In section~\ref{sec:potenza} we defined
+the power function $x^n$ with base $x\in \RR$
+and exponent $n\in \NN$.
+By inverting the function $x^n$
+(only for $x\ge 0$ when $n$ is even and positive, for every $x\in \RR$ if
+$n$ is odd) we defined the $n$-th root
+$\sqrt[n]{x}$.
+In section~\ref{sec:esponenziale} we
+defined the exponential function $a^x$ with
+base $a\in \RR_+$ and exponent $x\in \RR$.
+The inverse function of the exponential
+is the logarithm $\log_a x$, defined for $x>0$.
+
+When $a>0$
+and $b\in \NN$
+we formally have two different definitions
+of the \emph{power} operation $a^b$ but,
+of course, these two definitions
+coincide, since the isomorphism theorem
+guarantees that the exponential function
+$a^x$ coincides with repeated multiplication
+when $x$ is a natural number.
+Thanks to this remark we can observe
+that if $x>0$, $p\in \NN$ and $q\in \NN$, $q\neq 0$, we have
+\begin{equation}
+\label{eq:9783023}
+  x^{\frac p q} = \sqrt[q]{x^p},
+  \qquad
+  x^{-\frac p q} = \frac{1}{\sqrt[q]{x^p}}
+\end{equation}
+since
+\[
+  \enclose{x^{\frac p q}}^q = x^p,
+  \qquad
+  x^{-y} = \frac{1}{x^y}.
+\]
+If we go through the proof of the isomorphism theorem again,
+using the additive group as domain (this is how we
+defined the exponential function), we notice
+that the function $a^x$ is first defined for natural
+$x$ as repeated multiplication,
+then for positive rational $x$
+by means of the $n$-th root, and then for
+negative $x$ by taking the reciprocal.
+
+It will certainly be useful to define
+$a^{-n} = \frac 1 {a^n}$, thus having a definition
+of the power $a^n$ valid for every $a$ if $n\in \NN$
+and for every $a\neq 0$ if $n\in \ZZ$.
+Some texts go further and consider $a^b$
+defined also when $a<0$ and $b$ is rational,
+using the right-hand side of the equations
+in~\eqref{eq:9783023}.
+Everyone may choose the definitions they prefer,
+and it is good to remember that definitions are chosen,
+not proved.
+It is however also good to know that some definitions
+can be misleading.
+
+There are good reasons to think that the exponential
+function $a^x$ ($a>0$) and the power function $x^n$
+with $n\in \NN$ are substantially different functions.
+Note for example that the rules of powers are
+satisfied by both definitions, separately,
+but if we mix the two definitions the properties
+may fail. For example:
+\[
+  \enclose{(-2)^6}^{\frac 1 2}
+  \neq \enclose{-2}^{6\cdot \frac 1 2}.
+\]
+
+Also the fact that we defined $0^0=1$ should be
+interpreted in the sense that the exponent $0$
+is a natural number, not a real number:
+the exponential function $a^x$ is defined
+only for $a>0$, while the function $x^n$ is defined also
+for $x=0$ but only for $n\in \NN$.
+
+
+\subsection{Equations and Inequalities}
+
+A very common mathematical problem is solving
+equations and inequalities of the form:
+\begin{equation}\label{eq:573197}
+  f(x) = b, \quad f(x) \ge b, \quad f(x) > b,
+  \quad f(x) \le b, \quad f(x) < b
+\end{equation}
+where $f\colon A \subset \RR \to\RR$ is a given function and
+$b\in \RR$ is fixed.
+
+When $f$ is strictly increasing and $b\in f(A)$
+the solution can be
+written trivially:
+of course we must have $x\in A$,
+and each equation or inequality in~\eqref{eq:573197}
+has the corresponding solution:
+\[
+  x= f^{-1}(b), \quad x \ge f^{-1}(b), \quad x>f^{-1}(b),
+  \quad x \le f^{-1}(b), \quad x < f^{-1}(b).
+\]
+If the function is strictly decreasing
+one can proceed in the same way, but the inequalities are reversed.
+If the function is strictly increasing on some intervals
+and strictly decreasing on others, one can separate the different
+cases and obtain several solutions expressed by equalities
+or inequalities.
+
+\begin{example}
+  Solve the inequality
+  \[
+   \log_2\Enclose{\sqrt[3]{(x+1)^4-3}-2} \le 3.
+  \]
+\end{example}%
+\begin{proof}[Solution.]
+The logarithm function is strictly increasing and is defined
+when its argument is positive.
+So the given inequality
+is equivalent to the system of inequalities:
+\[
+0 < \sqrt[3]{(x+1)^4 - 3} - 2 \le 8.
+\]
+We can add $2$ to obtain
+\[
+  2 < \sqrt[3]{(x+1)^4 - 3} \le 10.
+\]
+The cube root function is strictly increasing
+on the whole of $\RR$, so we can invert it by cubing
+everything:
+\[
+ 8 < (x+1)^4 - 3 \le 1000.
+\]
+We add $3$:
+\[
+11 < (x+1)^4 \le 1003.
+\]
+Raising to the fourth power is strictly increasing
+only when the argument is positive, and it is an even function.
+We can therefore state that our inequalities are
+equivalent to the union of the solutions of two systems:
+\[
+  \sqrt[4]{11} < x+1 \le \sqrt[4]{1003}
+  \qquad\text{or}\qquad
+  -\sqrt[4]{1003} \le x+1 < -\sqrt[4]{11}.
+\]
+Finally, subtracting $1$ we obtain
+\[
+  \sqrt[4]{11} -1 < x \le \sqrt[4]{1003} - 1
+  \qquad\text{or}\qquad
+  -\sqrt[4]{1003} -1 \le x < -\sqrt[4]{11} -1.
+\]
+In conclusion, the solution set is
+\[
+\left[-\sqrt[4]{1003} - 1, -\sqrt[4]{11}-1\right)
+\cup \left(\sqrt[4]{11}-1 , \sqrt[4]{1003} -1\right].
+\]
+\end{proof}
+
+In the previous example the function
+$f(x) = \log_2\Enclose{\sqrt[3]{(x+1)^4-3}-2}$
+is obtained as a composition of elementary functions:
+\begin{align*}
+f &= (x\mapsto \log_2 x)\circ(x\mapsto x-2)\circ (x \mapsto \sqrt[3]{x})\\
+  &\quad \circ (x \mapsto x-3) \circ (x\mapsto x^4) \circ (x\mapsto x+1).
+\end{align*}
+On the intervals where all these functions are invertible
+the inverse function is obtained by composing, in reverse order,
+all the inverses:
+\begin{align*}
+  f^{-1} &= (x\mapsto x-1) \circ (x\mapsto \sqrt[4]{x}) \circ (x \mapsto x+3) \\
+    &\quad \circ (x \mapsto x^3) \circ (x \mapsto x+2) \circ (x\mapsto 2^x).
+\end{align*}
+Indeed the endpoint $\sqrt[4]{1003}-1$ is exactly this
+function evaluated at $b=3$.
+
+The previous method is purely algebraic and
+applies to equations
+like~\eqref{eq:573197} where the variable $x$
+appears only once and where the function $f$ is expressed
+as a composition of elementary functions whose inverse
+we know how to write.
+
+The situation is quite different when the variable $x$
+appears more than once in the equation.
+In some cases, for example
+\[
+  x^2 > 2x - 1
+\]
+these equations
+can be reduced to the previous case by
+suitable algebraic manipulations.
+We dealt with the case of quadratic equations
+in the previous section by completing
+the square: $x^2-2x = (x-1)^2-1$.
+In other cases, for example the equation
+\[
+  2^x = x^2
+\]
+algebraic manipulations are of no help.
+In the chapter on differential calculus we will develop tools
+that will allow us to determine the behaviour of many of these
+functions.
+In the chapter on sequences, instead, we will develop the tools
+that will allow us to determine the solutions by means of
+approximation algorithms.
+These tools rely on the concepts
+of limit and continuity: this is essentially what characterizes
+the subject called mathematical analysis.
