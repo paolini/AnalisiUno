@@ -903,6 +903,17 @@ neighborhoods of a point $x_0$ are formed by the union of right and left
 neighborhoods.
 \end{proof}
 
+\mynote{The hypothesis $f(x)\neq y_0$ if $x\neq x_0$ is decidedly odd
+and hard to remember.
+It could also be replaced by the hypothesis
+that $g$ is continuous at $y_0$, or by the (even odder) hypothesis
+$y_0 \not \in B$.
+The reason this odd hypothesis is needed is that in the definition
+of limit \eqref{eq:def_limite} we imposed the unnatural condition $x\neq x_0$.
+A more natural formulation of the definition of limit
+would allow $x=x_0$ when $x\to x_0$, and state
+$x\neq x_0$ explicitly when needed.
+}
 \begin{theorem}[limit of the composite function/change of variable]
 \label{th:limite_composta}
 Let $A\subset \RR$, $B\subset \RR$,
@@ -925,23 +936,43 @@ then $y\to y_0$), and thus it holds:
 \end{theorem}
 %
 \begin{proof}
-Since $g(y)\to \ell$,
-for every $U$ neighborhood of $\ell$, there must exist a $V$ neighborhood of
-$y_0$
-such that $g((B\setminus\ENCLOSE{y_0})\cap V) \subset U$,
-and since $f(x)\to y_0$, there must exist a neighborhood $W$ of $x_0$
-such that $f((A\setminus\ENCLOSE{x_0})\cap W) \subset V$.
-But since by hypothesis $f$ assumes values in $B\setminus\ENCLOSE{y_0}$,
-we also have $f((A\setminus\ENCLOSE{x_0})\cap W)\subset
-(B\setminus\ENCLOSE{y_0}) \cap V$,
-and therefore
+We extend $f$ and $g$ by continuity:
 \[
-    g(f((A\setminus\ENCLOSE{x_0})\cap W)) \subset g((B\setminus \ENCLOSE{y_0})
-  \cap V)
-  \subset U
+  \tilde f(x) = \begin{cases}
+    f(x) & \text{if $x\neq x_0$},\\
+    y_0 & \text{if $x=x_0$},
+  \end{cases}, \qquad
+  \tilde g(y) = \begin{cases}
+    g(y) & \text{if $y\neq y_0$},\\
+    \ell & \text{if $y=y_0$}.
+  \end{cases}
 \]
-which means that $g(f(x)) \to \ell$.
+Now $\tilde f$ is continuous at $x_0$ and $\tilde g$ is continuous at $y_0$,
+so, by theorem~\ref{th:continuita_composizione} on the continuity
+of composite functions, the function $\tilde g \circ \tilde f$ is continuous at $x_0$.
+Now if $x\neq x_0$ we have $\tilde f(x)=f(x)$ and,
+since $f(x)\neq y_0$, we also have $\tilde g(\tilde f(x)) = g(f(x))$.
+Hence the limit of $\tilde g \circ \tilde f$ as $x\to x_0$ coincides with the limit of $g(f(x))$ as $x\to x_0$.
 \end{proof}
+%
+% \begin{proof}
+% Since $g(y)\to \ell$,
+% for every $U$ neighborhood of $\ell$, there must exist a $V$ neighborhood of
+% $y_0$
+% such that $g((B\setminus\ENCLOSE{y_0})\cap V) \subset U$,
+% and since $f(x)\to y_0$, there must exist a neighborhood $W$ of $x_0$
+% such that $f((A\setminus\ENCLOSE{x_0})\cap W) \subset V$.
+% But since by hypothesis $f$ assumes values in $B\setminus\ENCLOSE{y_0}$,
+% we also have $f((A\setminus\ENCLOSE{x_0})\cap W)\subset
+% (B\setminus\ENCLOSE{y_0}) \cap V$,
+% and therefore
+% \[
+%     g(f((A\setminus\ENCLOSE{x_0})\cap W)) \subset g((B\setminus \ENCLOSE{y_0})
+%   \cap V)
+%   \subset U
+% \]
+% which means that $g(f(x)) \to \ell$.
+% \end{proof}
 
 \begin{exercise}
   Provide an example of a function $f\colon\RR\to \RR$ 

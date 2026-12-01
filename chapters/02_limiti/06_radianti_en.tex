@@ -12,8 +12,10 @@ uniform circular motion as it traverses congruent arcs in equal times.
 
 We now wish to show that it is possible to choose the constant $\tau$ such that
 the path described by $\phi$ traverses the circle with unit \emph{velocity}.
-\mynote{Recall that $\tau$ is the period of the functions $\phi$, $\cos$, and $\sin$}%
-If I follow the point $f(t)$ starting from the instant $t=0$ for a short time
+\mynote{Recall that $\tau$ is the period of the functions $\phi$, $\cos$, and $\sin$.
+For example, we can think of $\tau = 360$
+if we want to measure angles in sexagesimal degrees.}%
+If I follow the point $\phi(t)$ starting from the instant $t=0$ for a short time
 $\Delta t\neq 0$, I observe that the point moves between $f(0) = (1,0)$ and
 $f(\Delta t) = (\cos \Delta t, \sin \Delta t)$.
 \mynote{The notation $\Delta t$ indicates any positive number. We use this notation because this number represents a difference ($\Delta$ is a Greek letter $D$) of times that are close to each other.}%
@@ -23,7 +25,7 @@ in the $y$ coordinate: $\Delta y = \sin \Delta t$.
 \mynote{Recall that $\sin 0 = 0$}
 Thus, the velocity will be equal to the vertical component of the velocity and
 will be, intuitively, the limit of $\frac{\Delta y}{\Delta t}$, that is,
-\mynote{We will soon see that this limit is the \emph{derivative} of the function $f$ at the point $t=0$.}
+\mynote{We will see in the next chapter that this limit is the \emph{derivative} of the function $f$ at the point $t=0$.}
 \[
 \lim_{\Delta t\to 0} \frac{\sin(\Delta t)}{\Delta t}.  
 \]
@@ -57,8 +59,8 @@ Chapter~\ref{sec:funzioni_trigonometriche}. These functions have been defined
 with a period $\tau>0$ fixed arbitrarily starting from the function $\phi$
 defined by Theorem~\ref{th:omomorfismo_U}. We will write $\phi_\tau$,
 $\sin_\tau$, and $\cos_\tau$ when it is useful to highlight the dependence on
-$\tau$. In this chapter, we will define the number $\pi$, and at that point, we
-will always choose $\tau=2\pi$ as the measure of the full angle.
+$\tau$. In this chapter, we will define the number $\pi$, and from then on we
+will always use $\tau=2\pi$ as the measure of the full angle.
 
 If we choose two different measures $\tau$ and $\sigma$ for the full angle, the
 relationship between the two functions is simply:
@@ -70,19 +72,62 @@ based on Theorem~\ref{th:omomorfismo_U}.
 
 \begin{theorem}
 \label{teo_limite_pi}
-For every $x\in \RR$ with $0<x \le \frac \tau 2$, the sequence
+\mbox{}
+\begin{enumerate}
+\item If $n\in \NN$, $t>0$ and $nt < \frac \tau 4$, then
+\begin{equation}\label{eq:4813509}
+  n\sin_\tau t\le \tg_\tau nt.
+\end{equation}
+\item The sequence
 \[
-    a_n = n \sin_\tau \frac x n
+    a_n = n \sin_\tau \frac {\tau / 2} n
 \]
-converges to a finite, positive limit.
+is strictly increasing and converges to a finite, positive limit.
+\end{enumerate}
 \end{theorem}
+%
+\begin{figure}
+  \centering%
+  \begin{tikzpicture}[scale=3]
+    \pgfmathsetmacro{\n}{7}
+    \pgfmathsetmacro{\a}{180/\n}
+    \fill[gray!10] (1,0) arc (0:180:1) -- cycle;
+    \foreach \k in {1,...,6} \draw[gray] (0,0) -- (\k*\a:1);
+    \draw[thick] (-1,0) -- (1,0);
+    \draw[thick] (1,0) arc (0:180:1);
+    \foreach \k in {0,...,6} {
+      \pgfmathtruncatemacro{\odd}{mod(\k,2)}
+      \ifnum\odd=0
+        \pgfmathsetmacro{\v}{(\k+1)*\a}\pgfmathsetmacro{\r}{\k*\a}
+      \else
+        \pgfmathsetmacro{\v}{\k*\a}\pgfmathsetmacro{\r}{(\k+1)*\a}
+      \fi
+      \draw[very thick] (\v:1) -- (\r:{cos(\a)});
+    }
+    \foreach \k in {0,...,7} {
+      \fill (\k*\a:1) circle (0.5pt);
+    }
+    \draw (0.25,0) arc (0:\a:0.25);
+    \node at ({\a/2}:0.45) {\scriptsize $\frac{\tau/2}{n}$};
+    \node[right] at (\a:1) {\small $\left(\cos\frac{\tau/2}{n}, \sin\frac{\tau/2}{n}\right)$};
+    \fill (0,0) circle (0.5pt) node[below] {$0$};
+    \node[below] at (1,0) {$1$};
+    \node[below] at (-1,0) {$-1$};
+  \end{tikzpicture}
+  \caption{%
+  The unit half-disc divided into $n=7$ equal sectors.
+  Each thick segment has length $\sin_\tau \frac{\tau/2}{n}$,
+  so their sum is $a_n = n\sin_\tau\frac{\tau/2}{n}$.
+  }
+  \label{fig:limite_pi}
+\end{figure}
 %
 \begin{proof}
 We will make use of the function $\tg x= \frac{\sin x}{\cos x}$. We will use the
 addition formulas:
 \begin{align*}
  \sin(x+y) &= \sin x\cos y + \cos x \sin y,\\
- \cos(x+y) &= \cos x \cos y - \sin x \sin y  
+ \cos(x+y) &= \cos x \cos y - \sin x \sin y
 \end{align*}
 from which, by taking the ratio and dividing the numerator and denominator by
 $\cos x \cos y$, we obtain:
@@ -94,65 +139,128 @@ We will also use the fact that on the interval $\closeinterval{0}{\frac \tau 4}$
 $\sin$ and $\cos$} the functions $\sin$ and $\cos$ have values between $0$ and
 $1$. These properties are guaranteed by
 Theorem~\ref{th:proprieta_trigonometriche}. The function $\tg x$ in turn is
-defined if $0\le x < \frac \tau 4$ (since $\cos \frac \tau 4=$, the tangent is
+defined if $0\le x < \frac \tau 4$ (since $\cos \frac \tau 4 = 0$, the tangent is
 not defined for $x=\frac \tau 4$).
 
-\emph{Step 1:} we want to prove that if $n\in \NN$ and $t>0$, then
-\begin{equation}\label{eq:4813509}
-  nt <\frac \tau 4
-  \implies
-  n\sin t\le \tg nt.
-\end{equation}
-We prove it by induction. If $n=0$, it is obvious. Assuming \eqref{eq:4813509}
+\emph{Step 1:} we prove point 1 of the statement, that is \eqref{eq:4813509},
+by induction on $n$.
+If $n=0$, it is obvious. Assuming \eqref{eq:4813509}
 is true for a certain $n$, we now want to prove that if $(n+1)t < \frac \tau 4$,
 then $(n+1)\sin t \le \tg (n+1)t$. Observe that if $(n+1)t<\frac \tau 4$, then
 $nt < \frac \tau 4$, and the functions $\sin,\cos$, and $\tg$ are all positive
 at the points $t$, $nt$, and $(n+1)t$. Thus, we have:
 \begin{align*}
-\tg (n+1) t 
+\tg (n+1) t
   &= \frac{\tg nt + \tg t}{1-\tg nt \tg t}
   \ge \tg nt + \tg t \\
   &\ge n\sin t + \tg t \qquad\text{[by \eqref{eq:4813509}]}\\
   &\ge n\sin t + \sin t
-  =(n+1)\sin t. 
+  =(n+1)\sin t.
 \end{align*}
+%
+\begin{figure}
+  \centering%
+  \begin{tikzpicture}[scale=2.5]
+    \pgfmathsetmacro{\t}{14}
+    \pgfmathsetmacro{\T}{4*\t}
+    \fill[gray!10] (0,0) -- (1,0) arc (0:\T:1) -- cycle;
+    \foreach \k in {1,...,3} \draw[gray] (0,0) -- (\k*\t:1);
+    \draw[thick] (0,0) -- (1,0);
+    \draw[thick] (1,0) arc (0:\T:1);
+    \draw[thick] (0,0) -- ({1},{tan(\T)});
+    \draw[very thick] (1,0) -- ({1},{tan(\T)})
+      node[midway, right] {$\tg nt$};
+    \foreach \k in {0,...,3} {
+      \pgfmathtruncatemacro{\odd}{mod(\k,2)}
+      \ifnum\odd=0
+        \pgfmathsetmacro{\v}{(\k+1)*\t}\pgfmathsetmacro{\r}{\k*\t}
+      \else
+        \pgfmathsetmacro{\v}{\k*\t}\pgfmathsetmacro{\r}{(\k+1)*\t}
+      \fi
+      \draw[very thick] (\v:1) -- (\r:{cos(\t)});
+    }
+    \foreach \k in {0,...,4} {
+      \fill (\k*\t:1) circle (0.6pt);
+    }
+    \draw (0.3,0) arc (0:\t:0.3);
+    \node at ({\t/2}:0.42) {\small $t$};
+    \node[left] at ({cos(\t)},0.08) {\small $\sin t$};
+    \fill (0,0) circle (0.6pt) node[below] {$0$};
+    \node[below] at (1,0) {$1$};
+  \end{tikzpicture}
+  \caption{%
+  Point 1 of Theorem~\ref{teo_limite_pi}
+  with $n=4$: the polygonal line is made of $n$ segments
+  of length $\sin t$ and is shorter than the vertical segment
+  of length $\tg nt$.
+  }
+  \label{fig:passo1_pi}
+\end{figure}
 
-\emph{Step 2:} we prove that if $n\ge 2$, then $a_{n+1} \ge a_n$. To apply \eqref{eq:4813509}, we need $nt < \frac \tau 4$, i.e., $\frac x {n+1}< \frac \tau 4$, which is true since $x\le \frac {\tau} 2$ and $n\ge 2$. Thus, setting $t = \frac{x}{n(n+1)}$, we have:
+\emph{Step 2:}
+we prove that $a_{n+1} > a_n$ for every $n\ge 1$.
+For $n=1$ we have $a_1 = \sin \frac \tau 2 = 0 < 2 = 2\sin\frac \tau 4 = a_2$.
+So suppose $n\ge 2$.
+Setting $t = \frac{\tau / 2}{n(n+1)}$ we have
+$nt = \frac {\tau / 2} {n+1} < \frac \tau 4$,
+so we can apply \eqref{eq:4813509}
+with these $t$ and $n$ to obtain
 \begin{align*}
-  a_n &= n \sin\frac{x}{n+1} 
-    = n \sin (n+1)t
+  a_n &= n \sin\frac{\tau / 2}{n}
+    = n \sin (n+1) t
     = n \sin nt \cos t + n \sin t \cos nt\\
     &\le n \sin nt \cos t + \tg nt \cos nt
     \qquad\text{[by \eqref{eq:4813509}]}\\
-    &\le n \sin nt + \sin nt
-    = (n+1) \sin nt = (n+1) \sin \frac x n.
+    &< n \sin nt + \sin nt
+    = (n+1) \sin nt = (n+1) \sin \frac{\tau / 2}{n+1} = a_{n+1}
 \end{align*}
+where in the last inequality we used
+$\tg nt \cos nt = \sin nt$ and
+$\sin nt \cos t < \sin nt$, which holds since
+$0 < t < nt < \frac \tau 4$ and hence $\sin nt > 0$ and $\cos t < 1$.
 
 \emph{Step 3:} the sequence $a_{3n}$ is bounded. Indeed, we have
 \begin{align*}
- a_{3n} = 3n \sin \frac x {3n} 
- \le 3\tg \frac x 3
+ a_{3n} = 3n \sin \frac {\tau / 2} {3n}
+ \le 3\tg \frac {\tau / 2} 3
 \end{align*}
-where we could apply~\eqref{eq:4813509} since $\frac x 3 < \frac{\tau }{2}$,
-given $x\le \frac {\tau} 2$.
+where we could apply~\eqref{eq:4813509}
+since $\frac {\tau / 2} 3 < \frac{\tau }{4}$
+(this is why we chose $3n$ as the index).
 
-\emph{Step 4: conclusion.} By Step 2, the sequence $a_{n+1}$ is increasing, so by Theorem~\ref{th:limite_successione_monotona}, the sequence has a limit $a_n\to \ell$ as $n\to +\infty$. Since $a_n \ge a_2$ for every $n\ge 2$, we have $\ell \ge a_2 >0$. And, by Step 3, it cannot be $\ell=+\infty$, otherwise $a_{3n}$ would not be bounded.
+\emph{Step 4: conclusion.} By Step 2, the sequence $a_n$ is strictly increasing,
+so by Theorem~\ref{th:limite_successione_monotona}, the sequence
+has a limit $a_n\to \ell$ as $n\to +\infty$.
+Since $a_n \ge a_2 = 2$ for every $n\ge 2$, we have $\ell \ge a_2 >0$.
+And, by Step 3, it cannot be $\ell=+\infty$, otherwise $a_{3n}$
+would not be bounded.
 \end{proof}
 
-We provide a geometric interpretation of the previous result. We want to
-calculate the length of an arc of measure $x$ on the unit circle. We divide the
-arc into $n$ equal parts and consider the polygonal line formed by the chords on
-the $n$ angles of measure $\frac {x} n$. In general, the chord on the angle
-$\alpha$ of a circle of radius $r$ measures $2r \sin \frac \alpha 2$. Thus, the
-polygonal line constructed on the arc $x$ measures $n\sin\frac{x}{2n}$. We would
-therefore like to define $\pi$ as the limit of this sequence.
+Figures~\ref{fig:limite_pi} and \ref{fig:passo1_pi} illustrate the geometric interpretation
+of the algebraic steps carried out in the previous proof.
+The key point, intuitively evident, is that $2a_n$ is the perimeter
+of the regular $n$-sided polygon inscribed in the unit circle
+(the segments in figure~\ref{fig:limite_pi} are halves of the sides of that polygon:
+two consecutive segments form a chord).
+As $n$ increases this perimeter increases and approximates from below
+the length of the circle,
+so $a_n$ approximates from below the length of the half-circle.
+In Step 2, to compare the polygons with $n$ and $n+1$ sides,
+we considered the common subdivision
+of the half-circle into $n(n+1)$ equal arcs.
+
+The following definition therefore corresponds to the geometric
+definition of $\pi$ as half the length of the unit circle.
 
 \begin{definition}[$\pi$ fundamental constant of trigonometry]%
   \label{def:pi}%
+  \index{pi@$\pi$}%
+  \index{tau@$\tau$}%
+  \index{definition!$\pi$}
 We define
 \[
- \pi 
-  \defeq \lim_{n\to +\infty} n\cdot \sin_\tau \frac \tau {2n}.
+ \pi
+  \defeq \lim_{n\to +\infty} n\cdot \sin_\tau \frac {\tau / 2}{n},
 \]
 where $\sin_\tau$ is the $\sin$ function constructed in
 Theorem~\ref{def:sin_cos} with period $\tau$. Since $\sin_\tau \tau x =
@@ -160,68 +268,88 @@ Theorem~\ref{def:sin_cos} with period $\tau$. Since $\sin_\tau \tau x =
 limit exists and is finite and positive by Theorem~\ref{teo_limite_pi}.
 \end{definition}
 
-Choosing $\tau = 360$, we find $a_4 = 4 \sin_\tau \frac{180}{4} = 2 \sqrt 2 >
-2.8$, from which, by the monotonicity property of $a_n$, we find $\pi > 2.8$.
-Observing that $a_{2^n} = 2^n \sin_\tau \frac{45}{2^{n-2}}\le 4 \tg_\tau 45 =
-4$, we obtain $\pi<4$. We will find much more refined methods to determine the
+From now on we will fix $\tau = 2\pi$ as the measure of the full angle.
+In this way the measure of an angle coincides with the length
+of the corresponding arc.
+The unit angle, which corresponds to an arc of length equal to the radius,
+is therefore equal to $1$ and is called a \emph{radian}.
+\mymargin{radian}\index{radian}%
+
+Let us therefore memorize the notable values of $\sin$, $\cos$ and $\tg$
+listed in table~\ref{tab:valori_notevoli_sin_cos}.
+%
+\begin{table}
+  \centering
+  \[
+  \renewcommand{\arraystretch}{1.6}
+  \begin{array}{c|ccccc}
+    x      & 0 & \frac \pi 6 & \frac \pi 4 & \frac \pi 3 & \frac \pi 2 \\ \hline
+    \sin x & 0 & \frac 1 2 & \frac{\sqrt 2}2 & \frac{\sqrt 3}2 & 1 \\
+    \cos x & 1 & \frac{\sqrt 3}2 & \frac{\sqrt 2}2 & \frac 1 2 & 0 \\
+    \tg x  & 0 & \frac{\sqrt 3}3 & 1 & \sqrt 3 & \not\exists
+  \end{array}
+  \]
+  \caption{%
+  Notable values of the functions $\sin$, $\cos$ and $\tg$
+  (see exercise~\ref{ex:valori_notevoli_trigonometria}).}
+  \label{tab:valori_notevoli_sin_cos}
+\end{table}
+
+We have $a_6 = 6 \sin \frac{\pi}{6} = 3$,
+from which, since $a_n$ is strictly increasing
+(theorem~\ref{teo_limite_pi}), we find $\pi > a_6 = 3$.
+On the other hand, for every $n\ge 1$ we have
+\[
+  a_{6n} = 6 \cdot n \sin \frac{\pi/6}{n} \le 6 \tg \frac{\pi}{6} = 2\sqrt 3 < 3.5
+\]
+(by point 1 of theorem~\ref{teo_limite_pi}, with $t=\frac{\pi/6}{n}$)
+and passing to the limit as $n\to+\infty$ we obtain $\pi\le 2\sqrt 3<3.5$.
+Therefore
+\[
+  3 < \pi < 3.5.
+\]
+We will find much more refined methods to determine the
 approximate values of $\pi$, see for example Exercise~\ref{ex:cifre_pi} and
 Table~\ref{tab:cifre_pi}.
 
 \begin{theorem}[remarkable limit $\sin$]
   \label{th:limite_notevole_sin}%
-For every $x\in\RR$, $x\neq 0$, we have 
-\[
-\lim_{x\to 0}\frac{\sin_{\tau} x}{x}
-= \frac{2\pi}{\tau}.
-\]
-In particular, if we choose $\tau = 2\pi$, we have the remarkable limit:
+  \mymargin{$\frac{\sin x}{x}\to 1$ as $x\to 0$}%
+We have
 \begin{equation}\label{eq:limite_notevole_sin}
  \lim_{x\to 0} \frac{\sin x}{x} = 1.
 \end{equation}
 \end{theorem}
 %
 \begin{proof}
-First, we show that
-\begin{equation}\label{eq:771743}
-   \lim_{t\to+\infty} t \sin_\tau \frac{\tau}{2t} = \pi.
-\end{equation}
-Indeed,
-\begin{equation}\label{eq:4961077}
-  \frac{\lfloor t \rfloor}{\lceil t \rceil} \cdot \lceil t \rceil \sin_\tau \frac{\tau}{2\lceil t \rceil}
-  \le \lfloor t \rfloor \sin_\tau \frac{\tau}{2\lceil t \rceil}
-  \le t \sin_\tau \frac{\tau}{2t} 
-  \le \lceil t \rceil \sin_\tau \frac{\tau}{2\lfloor t \rfloor}
-  \le \frac{\lceil t \rceil}{\lfloor t \rfloor} \cdot \lfloor t \rfloor \sin_\tau \frac{\tau}{2\lfloor t \rfloor}
-\end{equation}
-and since 
+Let $x\in \opencloseinterval{0}{\frac \pi 2}$ and set
+$n = \lfloor \frac \pi x \rfloor$,
+so that $n\ge 2$ and
 \[
-  \frac{\lfloor t \rfloor}{\lceil t \rceil}\to 1, \qquad
-  \frac{\lceil t \rceil}{\lfloor t \rfloor}\to 1
+  \frac{\pi}{n+1} < x \le \frac{\pi}{n}.
 \]
-by the definition of $\pi$, both extremes of the chain of
-inequalities~\eqref{eq:4961077} tend to $\pi$, and thus by the squeeze theorem,
-we obtain the desired limit~\eqref{eq:771743}. With the change of variable
-$x=\frac 1 t$, we obtain the limit~\eqref{eq:limite_notevole_sin} when $x\to
-0^+$. The complete limit for $x\to 0$ is obtained by symmetry.
+Since $\sin$ is increasing on the interval $\closeinterval{0}{\frac \pi 2}$,
+setting $a_n = n \sin \frac{\pi}{n}$ we have
+\[
+  \frac{n}{n+1} \cdot \frac{a_{n+1}}{\pi}
+  = \frac{\sin \frac{\pi}{n+1}}{\frac{\pi}{n}}
+  \le \frac{\sin x}{x}
+  \le \frac{\sin \frac{\pi}{n}}{\frac{\pi}{n+1}}
+  = \frac{n+1}{n} \cdot \frac{a_n}{\pi}.
+\]
+As $x\to 0^+$ we have $n = \lfloor \frac \pi x \rfloor \to +\infty$,
+and by definition of $\pi$ (definition~\ref{def:pi}) we have $a_n \to \pi$.
+Hence, by the theorem on the limit of a composite function
+(theorem~\ref{th:limite_composta}),
+the two outer terms both tend to $1$,
+and by the squeeze theorem we obtain,
+as desired:
+\[
+   \lim_{x\to 0^+} \frac{\sin x}{x} = 1.
+\]
+Observing that $\frac{\sin(-x)}{-x} = \frac{\sin x}{x}$,
+we obtain the same limit as $x\to 0^-$.
 \end{proof}
-
-From now on, we will choose $\tau=2\pi$ as the period of the trigonometric
-functions. And from now on, it will be understood that $\sin = \sin_{2\pi}$,
-$\cos = \cos_{2\pi}$. We will thus have the remarkable limit
-\[
-   \lim_{x\to 0} \frac{\sin x}{x} = 1.  
-\]
-
-When we introduce derivatives, we will also observe that this choice of period
-$\tau=2\pi$ ensures that the point with coordinates $(\cos t,\sin t)$ moves with
-unit velocity along the unit circle. Thus, this point traverses an arc of length
-$t$ in time $t$. In particular, in one period $\tau=2\pi$, the point traverses
-the entire circle, and thus it results that $2\pi$ is the length of the unit
-circle (i.e., $2\pi r$ is the length of the circle of radius $r$). At time
-$t=1$, the point $(\cos t,\sin t)$ identifies an angle called a \emph{radian}
-because it corresponds to an arc of length equal to the radius (unitary). Thus,
-the \emph{radian} is the natural unit of measure for measuring angles, and the
-functions $\sin$ and $\cos$ will henceforth be fixed with this unit of measure.
 
 \newsavebox{\qrfigtrigo}\sbox{\qrfigtrigo}{\myurlhere{figtrigo}{trigonometric functions}}%
 \begin{figure}
