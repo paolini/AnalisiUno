@@ -1,11 +1,13 @@
 name: versione HTML su GitHub Pages
 # Compila la versione HTML (make html) e la pubblica su
-# https://paolini.github.io/AnalisiUno/ (pagina iniziale, libro, rimandi dei QR code).
+# https://paolini.github.io/AnalisiUno/ (pagina iniziale, libro, rimandi dei QR code)
+# e la versione inglese in https://paolini.github.io/AnalisiUno/en/.
 # Richiede: Settings > Pages > Source = "GitHub Actions".
 on:
   push:
     tags:
-      - '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'  # rilascio IT: es. 2026-11-13
+      - '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'     # rilascio IT: es. 2026-11-13
+      - '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-en'  # rilascio EN: es. 2026-12-01-en
   workflow_dispatch:  # lancio a mano dalla pagina Actions
 
 permissions:
@@ -27,6 +29,8 @@ jobs:
         run: apk add --no-cache nodejs npm poppler-utils
       - name: make html
         run: make html
+      - name: make html-en
+        run: make html-en
       - name: assembla il sito
         run: |
           cp -r html/out _site

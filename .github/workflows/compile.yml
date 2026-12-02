@@ -25,6 +25,8 @@ jobs:
   Release-EN:
     runs-on: ubuntu-latest
     if: endsWith(github.ref, '-en')
+    permissions:
+      contents: write  # per spostare il tag fisso "english"
     steps:
       - uses: actions/checkout@v7
       - uses: xu-cheng/latex-action@v2
@@ -35,5 +37,23 @@ jobs:
         with:
           artifacts: "AnalisiUnoEn.pdf"
           artifactContentType: "application/pdf"
+          makeLatest: false  # "latest" resta la release italiana (link "Scarica il PDF" del sito)
           body: "${{ github.event.head_commit.message }}"
+          token: ${{ secrets.GITHUB_TOKEN }}
+      # release fissa con tag "english", aggiornata ad ogni rilascio inglese:
+      # link stabile https://github.com/paolini/AnalisiUno/releases/download/english/AnalisiUnoEn.pdf
+      - name: sposta il tag english sul commit rilasciato
+        run: |
+          git tag -f english
+          git push -f origin english
+      - uses: ncipollo/release-action@v1
+        with:
+          tag: english
+          name: "English version (latest)"
+          artifacts: "AnalisiUnoEn.pdf"
+          artifactContentType: "application/pdf"
+          allowUpdates: true
+          replacesArtifacts: true
+          makeLatest: false
+          body: "Latest English version, built from tag ${{ github.ref_name }}."
           token: ${{ secrets.GITHUB_TOKEN }}

@@ -15,6 +15,10 @@ assegnati in config.cfg): 02_limiti.html -> limiti/index.html,
 02_limiti--06_radianti.html -> limiti/radianti.html, la pagina principale
 diventa index.html; e aggiorna tutti i link.
 
+Funziona anche per la versione inglese (AnalisiUnoHtmlEn): il suffisso _en
+dei file sorgente viene tolto, cosi' le pagine hanno gli stessi percorsi
+della versione italiana (02_limiti_en--06_radianti_en.html -> limiti/radianti.html).
+
 Uso: python3 postprocess.py build/AnalisiUnoHtml.aux out/
 """
 import datetime
@@ -24,7 +28,8 @@ import re
 import sys
 import unicodedata
 
-MAIN = 'AnalisiUnoHtml.html'  # pagina principale (diventa index.html)
+MAIN = 'AnalisiUnoHtml.html'  # pagina principale (diventa index.html), vedi main()
+TOC = 'indice.html'           # \tableofcontents
 
 def read_labels(aux):
     """etichetta -> (ancora, numero)"""
@@ -61,8 +66,8 @@ def inside_text(s, pos):
 LEVEL = {'likechapterToc': 0, 'chapterToc': 0, 'appendixToc': 0,
          'likesectionToc': 1, 'sectionToc': 1}
 
-def fix_minitocs(outdir, main=MAIN):
-    toc = open(os.path.join(outdir, main), encoding='utf8').read()
+def fix_minitocs(outdir):
+    toc = open(os.path.join(outdir, MAIN), encoding='utf8').read()
     entries = re.findall(r"<span class='(\w+Toc)'>(.*?)</span>", toc, re.S)
     for i, (cls, body) in enumerate(entries):
         if LEVEL.get(cls) != 0:
@@ -85,8 +90,9 @@ def fix_minitocs(outdir, main=MAIN):
             open(f, 'w', encoding='utf8').write(t)
 
 def strip_num(name):
-    """02_limiti -> limiti, 08_esponenziale_complesso -> esponenziale-complesso"""
-    return re.sub(r'^\d+_', '', name).replace('_', '-')
+    """02_limiti -> limiti, 08_esponenziale_complesso -> esponenziale-complesso,
+    02_limiti_en -> limiti"""
+    return re.sub(r'_en$', '', re.sub(r'^\d+_', '', name)).replace('_', '-')
 
 def slug(text):
     text = unicodedata.normalize('NFKD', text)
@@ -123,7 +129,7 @@ def new_names(outdir):
         base = f[:-5]
         chap, _, sec = base.partition('--')
         if not base:
-            new = 'indice.html'                       # \tableofcontents
+            new = TOC                                 # \tableofcontents
         elif not re.match(r'\d+_', chap):
             new = f                                   # bibliografia.html, ...
         elif not sec:
@@ -165,6 +171,10 @@ def relocate(outdir):
         open(os.path.join(outdir, new), 'w', encoding='utf8').write(s)
 
 def main(aux, outdir):
+    global MAIN, TOC
+    MAIN = os.path.splitext(os.path.basename(aux))[0] + '.html'
+    if MAIN.endswith('En.html'):
+        TOC = 'contents.html'
     labels = read_labels(aux)
     where = anchor_files(outdir)
     year = str(datetime.date.today().year)

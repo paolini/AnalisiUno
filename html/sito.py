@@ -9,7 +9,10 @@
   versione stampata), ciascuno con la sezione in cui compare;
 - nelle pagine del libro i link brevi diventano link diretti.
 
-Uso: python3 sito.py rimandi.json out/
+Con il terzo argomento 'en' prepara la versione inglese (in out/en/):
+testi in inglese, nessun rimandi.js (i QR code puntano alla radice del sito).
+
+Uso: python3 sito.py rimandi.json out/ [en]
 """
 import json
 import os
@@ -29,6 +32,7 @@ in Fisica dell'Universit&agrave; di Pisa.</p>
 <a class='btn' href='https://www.amazon.it/dp/B09KNCWQTJ'>Copia cartacea</a>
 <a class='btn' href='collegamenti.html'>Figure interattive</a>
 <a class='btn' href='https://github.com/paolini/AnalisiUno'>Codice sorgente</a>
+<a class='btn' href='en/index.html' hreflang='en'>English version</a>
 </p>
 <p class='home-doi'><a href='https://doi.org/10.5281/zenodo.24164701'><img
  src='https://zenodo.org/badge/105351342.svg' alt='DOI' /></a></p>
@@ -36,6 +40,33 @@ in Fisica dell'Universit&agrave; di Pisa.</p>
 </div>
 <h2 class='home-toc'>Indice</h2>
 """
+
+HOME_EN = """<div class='home'>
+<p class='home-sub'>Lecture notes for the Mathematical Analysis course of the Physics
+degree program at the University of Pisa.</p>
+<p class='home-actions'>
+<a class='btn btn-primary' href='introduzione/index.html'>Start reading</a>
+<a class='btn' href='https://github.com/paolini/AnalisiUno/releases/download/english/AnalisiUnoEn.pdf'>Download PDF</a>
+<a class='btn' href='collegamenti.html'>Interactive figures</a>
+<a class='btn' href='https://github.com/paolini/AnalisiUno'>Source code</a>
+<a class='btn' href='../index.html' hreflang='it'>Versione italiana</a>
+</p>
+<p class='home-doi'><a href='https://doi.org/10.5281/zenodo.24164701'><img
+ src='https://zenodo.org/badge/105351342.svg' alt='DOI' /></a></p>
+</div>
+<h2 class='home-toc'>Contents</h2>
+"""
+
+TEXT = {
+    'it': {'home': HOME, 'up': '&uarr; indice', 'title': 'Figure interattive e collegamenti',
+           'intro': "I collegamenti presenti nel testo: nella versione stampata sono i "
+                    "QR-code a margine. Per ciascuno &egrave; indicata la sezione in cui compare.",
+           'toc': r"indice\.html[^']*'[^>]*>Indice"},
+    'en': {'home': HOME_EN, 'up': '&uarr; contents', 'title': 'Interactive figures and links',
+           'intro': "The links in the text: in the printed version they are the "
+                    "QR codes in the margin. For each one the section where it appears is shown.",
+           'toc': r"contents\.html[^']*'[^>]*>Contents"},
+}
 
 RIMANDI_JS = """// generato da sito.py a partire da rimandi.json: non modificare
 // Gli indirizzi brevi dei QR code (https://paolini.github.io/AnalisiUno?chiave)
@@ -65,7 +96,8 @@ def write(path, s):
     open(path, 'w', encoding='utf8').write(s)
 
 
-def main(rimandi_file, out):
+def main(rimandi_file, out, lang='it'):
+    T = TEXT[lang]
     rimandi = json.load(open(rimandi_file, encoding='utf8'))
     home = read(os.path.join(out, 'index.html'))
 
@@ -95,12 +127,11 @@ def main(rimandi_file, out):
 
     # collegamenti.html, raggruppati per capitolo
     head = home[:home.index('<body')]
-    head = re.sub(r'<title>.*?</title>', '<title>Figure interattive e collegamenti</title>', head, flags=re.S)
+    head = re.sub(r'<title>.*?</title>', '<title>%s</title>' % T['title'], head, flags=re.S)
     body = ["<body>",
-            "<div class='crosslinks'><p class='noindent'><a href='index.html'>&uarr; indice</a></p></div>",
-            "<h2 class='chapterHead'>Figure interattive e collegamenti</h2>",
-            "<p>I collegamenti presenti nel testo: nella versione stampata sono i "
-            "QR-code a margine. Per ciascuno &egrave; indicata la sezione in cui compare.</p>"]
+            "<div class='crosslinks'><p class='noindent'><a href='index.html'>%s</a></p></div>" % T['up'],
+            "<h2 class='chapterHead'>%s</h2>" % T['title'],
+            "<p>%s</p>" % T['intro']]
     chapter = None
     for page, anchor, url, desc in links:
         if url.rstrip('/') == SITE:
@@ -121,16 +152,17 @@ def main(rimandi_file, out):
     write(os.path.join(out, 'collegamenti.html'), head + '\n'.join(body))
 
     # pagina iniziale e rimandi
-    write(os.path.join(out, 'rimandi.js'),
-          RIMANDI_JS % (json.dumps(rimandi, indent=2, ensure_ascii=False), EMAIL))
-    home = home.replace('</head>', "<script src='rimandi.js'></script>\n</head>", 1)
-    home = home.replace("<div class='tableofcontents'>", HOME + "<div class='tableofcontents'>", 1)
+    if lang == 'it':
+        write(os.path.join(out, 'rimandi.js'),
+              RIMANDI_JS % (json.dumps(rimandi, indent=2, ensure_ascii=False), EMAIL))
+        home = home.replace('</head>', "<script src='rimandi.js'></script>\n</head>", 1)
+    home = home.replace("<div class='tableofcontents'>", T['home'] + "<div class='tableofcontents'>", 1)
     # la voce "Indice" dell'indice e' superflua nella pagina iniziale
-    home = re.sub(r"<span class='likechapterToc'><a href='indice\.html[^']*'[^>]*>Indice</a></span>\s*(<br />)?",
+    home = re.sub(r"<span class='likechapterToc'><a href='%s</a></span>\s*(<br />)?" % T['toc'],
                   '', home, count=1)
     write(os.path.join(out, 'index.html'), home)
     print('sito: %d collegamenti, %d rimandi' % (len(links), len(rimandi)))
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:4])

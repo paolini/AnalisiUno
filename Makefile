@@ -31,7 +31,7 @@ clean:
 
 # versione HTML (make4ht, vedi html/AnalisiUnoHtml.tex), output in html/out/
 # formule composte con KaTeX (html/katex_render.js, richiede node e npm)
-.PHONY: html html-plastex
+.PHONY: html html-en html-plastex
 HTML_BUILD = html/build
 HTML_OUT = html/out
 FIG_SVG = $(patsubst %.pdf,%.svg,$(wildcard figures/*.pdf))
@@ -49,6 +49,29 @@ html: $(HTML_BUILD)/macros.tex $(KATEX) $(FIG_SVG)
 	mkdir -p $(HTML_OUT)/katex/fonts
 	cp $(KATEX)/katex.min.css $(HTML_OUT)/katex/
 	cp $(KATEX)/fonts/*.woff2 $(HTML_OUT)/katex/fonts/
+
+# versione HTML inglese (html/AnalisiUnoHtmlEn.tex), output in html/out/en/
+# (da lanciare dopo make html, che svuota html/out)
+# niente trattini nel nome: make4ht usa il percorso come pattern Lua
+HTML_BUILD_EN = html/build_en
+HTML_OUT_EN = $(HTML_OUT)/en
+html-en: $(HTML_BUILD_EN)/macros.tex $(KATEX) $(FIG_SVG)
+	rm -rf $(HTML_OUT_EN)
+	mkdir -p $(HTML_BUILD_EN) $(HTML_OUT_EN)
+	cp html/style.css $(HTML_BUILD_EN)/
+	make4ht -B $(HTML_BUILD_EN) -d $(HTML_OUT_EN) -c html/config.cfg -e html/build.lua \
+		-f html5+common_domfilters html/AnalisiUnoHtmlEn.tex "3"
+	cp html/statistiche.js $(HTML_OUT_EN)/
+	python3 html/postprocess.py $(HTML_BUILD_EN)/AnalisiUnoHtmlEn.aux $(HTML_OUT_EN)
+	python3 html/sito.py html/rimandi.json $(HTML_OUT_EN) en
+	node html/katex_render.js $(HTML_BUILD_EN)/macros.tex $(HTML_OUT_EN)
+	mkdir -p $(HTML_OUT_EN)/katex/fonts
+	cp $(KATEX)/katex.min.css $(HTML_OUT_EN)/katex/
+	cp $(KATEX)/fonts/*.woff2 $(HTML_OUT_EN)/katex/fonts/
+
+$(HTML_BUILD_EN)/macros.tex: html/tex_macros.py AnalisiUno-custom.tex
+	mkdir -p $(HTML_BUILD_EN)
+	python3 $< AnalisiUno-custom.tex $@ english
 
 figures/%.svg: figures/%.pdf
 	pdftocairo -svg $< $@

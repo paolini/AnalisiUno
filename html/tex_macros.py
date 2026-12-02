@@ -1,6 +1,6 @@
 """Estrae da AnalisiUno-custom.tex le macro matematiche e le scrive come
 definizioni \\newcommand e \\let, una per riga, per katex_render.js.
-Uso: python3 tex_macros.py AnalisiUno-custom.tex macros.tex
+Uso: python3 tex_macros.py AnalisiUno-custom.tex macros.tex [english]
 """
 import re
 import sys
@@ -78,5 +78,7 @@ def convert(src):
     return '\n'.join(out) + '\n'
 
 if __name__ == '__main__':
+    if len(sys.argv) > 3:
+        LANG = sys.argv[3]
     src = open(sys.argv[1], encoding='utf8').read()
     open(sys.argv[2], 'w', encoding='utf8').write(convert(src))
